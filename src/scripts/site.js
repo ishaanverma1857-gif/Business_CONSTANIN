@@ -14,13 +14,19 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 gsap.defaults({ ease: 'power3.out', duration: 0.8 });
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /* ------------------------------------------------------------------ */
 /* Smooth scroll                                                       */
 /* ------------------------------------------------------------------ */
 let lenis = null;
 if (!reduce) {
-  lenis = new Lenis({ lerp: 0.1, anchors: { offset: -20 }, autoRaf: false });
+  lenis = new Lenis({
+    lerp: 0.12,
+    wheelMultiplier: 1,
+    anchors: { offset: 0, duration: 1.6, easing: (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)) },
+    autoRaf: false,
+  });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -472,11 +478,47 @@ function initSoil() {
   if (!frame || reduce) return;
   const img = $('img', frame);
   gsap.fromTo(frame,
-    { clipPath: 'inset(9% 7% 9% 7% round 28px)' },
-    { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: frame, start: 'top 95%', end: 'top 15%', scrub: true } });
+    { scale: 0.86, borderRadius: 28 },
+    { scale: 1, borderRadius: 0, ease: 'none', scrollTrigger: { trigger: frame, start: 'top 95%', end: 'top 20%', scrub: true } });
   gsap.fromTo(img, { scale: 1.22, yPercent: -6 }, { scale: 1, yPercent: 6, ease: 'none', scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.from($$('[data-soil-fade]', frame), { opacity: 0, y: 24, stagger: 0.15, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: frame, start: 'top 35%', once: true } });
   gsap.from($('[data-soil-probe]', frame), { opacity: 0, scale: 0.6, duration: 0.8, ease: 'back.out(2)', scrollTrigger: { trigger: frame, start: 'top 30%', once: true } });
+}
+
+/* ------------------------------------------------------------------ */
+/* Page transitions & deep links                                       */
+/* ------------------------------------------------------------------ */
+function initPageTransitions() {
+  const curtain = $('[data-curtain]');
+  const crossDocVT = 'onpagereveal' in window && CSS.supports?.('view-transition-name: a');
+  // Fallback for browsers without cross-document View Transitions: a soft curtain.
+  if (!crossDocVT && curtain && !reduce) {
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin) return;
+      const samePage = url.pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, '');
+      if (samePage) return; // in-page anchors are handled by Lenis
+      e.preventDefault();
+      curtain.classList.add('is-on');
+      setTimeout(() => { location.href = url.href; }, 320);
+    });
+    window.addEventListener('pageshow', () => curtain.classList.remove('is-on'));
+  }
+}
+
+function landOnHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (!target) return;
+  // wait for pins/spacers to exist, then land precisely
+  requestAnimationFrame(() => {
+    ScrollTrigger.refresh();
+    if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
+    else target.scrollIntoView();
+  });
 }
 
 /* ------------------------------------------------------------------ */
@@ -497,7 +539,8 @@ initPilot();
 initFlips();
 initLogoDraws();
 initMagnetic();
+initPageTransitions();
 initLoader(() => heroIntro && heroIntro());
 
-window.addEventListener('load', () => ScrollTrigger.refresh());
+window.addEventListener('load', () => { ScrollTrigger.refresh(); landOnHash(); });
 document.fonts?.ready.then(() => ScrollTrigger.refresh());

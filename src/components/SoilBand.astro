@@ -43,7 +43,9 @@ import soil from '../assets/soil-hand.jpg';
     overflow: hidden;
     color: var(--paper);
     background: #2b2219;
-    clip-path: inset(0 0 0 0 round 0px);
+    transform-origin: 50% 0%;
+    will-change: transform;
+    border-radius: 0;
   }
   .soil__frame :global(picture), .soil__frame :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
   .soil__frame :global(img) { object-fit: cover; object-position: 60% 50%; }
