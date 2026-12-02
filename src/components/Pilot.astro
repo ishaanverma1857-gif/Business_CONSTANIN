@@ -1,0 +1,92 @@
+---
+const stats = [
+  { n: '10–15', count: 15, prefix: '10–', l: 'farms in Siena & Chianti' },
+  { n: '1', count: 1, l: 'full irrigation season' },
+  { n: '4', count: 4, l: 'shared reference meters for validation' },
+  { n: '0', count: 0, l: 'devices for growers to buy or install' },
+];
+const phases = [
+  { k: 'Before the season', t: 'Onboarding', d: 'Cooperative set-up, member consent and parcel boundaries from CAP / AGEA.' },
+  { k: 'Early season', t: 'Calibration', d: 'Four shared reference meters on pilot farms to check the model locally.' },
+  { k: 'Irrigation season', t: 'Alerts & field checks', d: 'Flags only when a check is worth it. Every reply becomes a dated record.' },
+  { k: 'Season end', t: 'Open results', d: 'Records export and a transparent pilot report: usefulness, adoption, error, metered water.' },
+];
+---
+<section class="section pilot" id="pilot">
+  <div class="container">
+    <div class="pilot__head">
+      <p class="eyebrow">The pilot</p>
+      <h2 class="h-section" data-split>One season in Siena and Chianti, <em>tested in the field.</em></h2>
+      <p class="lede">Our proposed pilot will test AgroHydro with Tuscan olive and vineyard cooperatives over one irrigation season.</p>
+    </div>
+
+    <ul class="pilot__stats">
+      {stats.map((s) => (
+        <li data-reveal>
+          <strong>{s.prefix}<span data-count={s.count}>{s.count}</span></strong>
+          <span>{s.l}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="season" data-season>
+      <svg class="season__line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 20 C 120 4 220 36 340 20 S 560 4 680 20 S 880 36 1000 20" class="season__bg" />
+        <path d="M0 20 C 120 4 220 36 340 20 S 560 4 680 20 S 880 36 1000 20" class="season__fg" data-season-path />
+      </svg>
+      <ol class="season__phases">
+        {phases.map((p, i) => (
+          <li data-season-phase>
+            <span class="season__dot" aria-hidden="true"></span>
+            <span class="mono season__k">0{i + 1} · {p.k}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="pilot__partners" data-reveal>
+      <span class="mono">Planned outreach</span>
+      <p>We plan to work with <b>Coldiretti</b> and <b>CIA Siena</b>, two of the region’s farmer associations, and with trusted local agronomists for pilot validation and grower onboarding. <em>Partnerships to be announced.</em></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pilot__head { display: grid; gap: 1.3rem; max-width: 780px; }
+  .pilot__stats { list-style: none; margin: clamp(3rem, 6vw, 4.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--paper-3); }
+  .pilot__stats li { display: grid; gap: 0.4rem; padding: 1.8rem 1.5rem 1.8rem 0; border-right: 1px solid var(--paper-3); }
+  .pilot__stats li + li { padding-left: 1.5rem; }
+  .pilot__stats li:last-child { border-right: 0; }
+  .pilot__stats strong { font-family: var(--font-serif); font-weight: 400; font-size: clamp(2.8rem, 2rem + 3vw, 4.6rem); line-height: 1; color: var(--olive-700); }
+  .pilot__stats li > span { color: var(--ink-2); font-size: 0.95rem; }
+
+  .season { position: relative; margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+  .season__line { width: 100%; height: 40px; }
+  .season__bg { fill: none; stroke: var(--paper-3); stroke-width: 3; vector-effect: non-scaling-stroke; }
+  .season__fg { fill: none; stroke: var(--olive-700); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .season__phases { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .season__phases li { position: relative; }
+  .season__dot { position: absolute; top: -2.95rem; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 3px solid var(--olive-700); }
+  .season__k { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--olive-700); }
+  .season__phases h3 { font-size: 1.6rem; margin: 0.6rem 0 0.5rem; }
+  .season__phases p { font-size: 0.93rem; color: var(--ink-2); }
+
+  .pilot__partners { margin-top: clamp(3.5rem, 7vw, 5rem); display: grid; grid-template-columns: 180px 1fr; gap: 1.5rem; padding: 1.6rem 1.75rem; border-radius: var(--radius-lg); background: var(--paper-2); }
+  .pilot__partners .mono { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--olive-700); padding-top: 0.3rem; }
+  .pilot__partners p { font-size: 1.05rem; }
+  .pilot__partners em { color: var(--ink-3); }
+
+  @media (max-width: 900px) {
+    .pilot__stats { grid-template-columns: 1fr 1fr; }
+    .pilot__stats li:nth-child(2) { border-right: 0; }
+    .pilot__stats li:nth-child(3) { padding-left: 0; }
+    .pilot__stats li:nth-child(n+3) { border-top: 1px solid var(--paper-3); }
+    .season__line { display: none; }
+    .season__phases { grid-template-columns: 1fr; gap: 0; border-left: 3px solid var(--olive-700); margin-left: 8px; }
+    .season__phases li { padding: 0 0 2rem 1.75rem; }
+    .season__dot { top: 0.1rem; left: -11px; }
+    .pilot__partners { grid-template-columns: 1fr; gap: 0.6rem; }
+  }
+</style>

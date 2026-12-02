@@ -1,0 +1,53 @@
+---
+const kpis = [
+  { t: 'Alert usefulness', d: 'Did a flagged plot actually deserve a field check? Growers and agronomists rate every alert.' },
+  { t: 'Adoption', d: 'How many members read, reply to and act on messages across the season.' },
+  { t: 'Model error', d: 'How far estimates sit from the four calibration meters on pilot farms.' },
+  { t: 'Water, where measured', d: 'Volumes reported only from meter readings, never inferred from images.' },
+];
+---
+<section class="section measure" id="measure">
+  <div class="container measure__grid">
+    <div class="measure__copy">
+      <p class="eyebrow">What we will measure</p>
+      <h2 class="h-section" data-split>We don’t claim savings <em>until we’ve measured them.</em></h2>
+      <p class="lede">Sentinel-2 supports vegetation assessment; it does not measure pumped volumes. So we will validate locally and publish transparent pilot results before making any savings or compliance claim.</p>
+    </div>
+    <ul class="measure__list">
+      {kpis.map((k, i) => (
+        <li class="kpi" data-reveal>
+          <span class="kpi__n mono">KPI 0{i + 1}</span>
+          <div>
+            <h3>{k.t}</h3>
+            <p>{k.d}</p>
+          </div>
+          <span class="kpi__state"><i></i>Measured in pilot</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .measure { background: var(--olive-900); color: var(--paper); }
+  .measure .eyebrow { color: var(--leaf-300); }
+  .measure :global(.h-section em) { color: var(--leaf-300); }
+  .measure .lede { color: rgb(245 242 234 / 0.78); }
+  .measure__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+  .measure__copy { display: grid; gap: 1.3rem; position: sticky; top: 7rem; }
+  .measure__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+  .kpi {
+    display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1.2rem;
+    padding: 1.4rem 1.5rem; border-radius: var(--radius-lg);
+    border: 1px dashed rgb(179 199 154 / 0.45);
+    transition: background var(--dur-md), border-color var(--dur-md);
+  }
+  .kpi:hover { background: rgb(245 242 234 / 0.04); border-color: var(--leaf-300); }
+  .kpi__n { grid-row: 1 / span 2; font-size: 0.7rem; color: var(--leaf-300); padding-top: 0.45rem; }
+  .kpi h3 { font-size: 1.5rem; margin-bottom: 0.35rem; }
+  .kpi p { font-size: 0.93rem; color: rgb(245 242 234 / 0.72); }
+  .kpi__state { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.6rem; padding: 0.2rem 0.65rem; border-radius: 999px; background: rgb(245 242 234 / 0.08); font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--leaf-300); }
+  .kpi__state i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid currentColor; animation: hollow 2.4s var(--ease-in-out) infinite; }
+  @keyframes hollow { 50% { background: currentColor; } }
+  @media (max-width: 900px) { .measure__grid { grid-template-columns: 1fr; } .measure__copy { position: static; } }
+</style>

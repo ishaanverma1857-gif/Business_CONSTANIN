@@ -1,0 +1,57 @@
+---
+import Logo from './Logo.astro';
+---
+<div class="loader" data-loader aria-hidden="true">
+  <div class="loader__stage">
+    <div class="loader__logo" data-loader-logo><Logo decorative /></div>
+    <svg class="loader__fall" data-loader-fall viewBox="0 0 40 52" aria-hidden="true">
+      <path d="M20 2 C15 14 4 24 4 35 C4 44 11 50 20 50 C29 50 36 44 36 35 C36 24 25 14 20 2 Z" fill="var(--water-400)" stroke="var(--olive-700)" stroke-width="2" />
+    </svg>
+    <svg class="loader__ripples" data-loader-ripples viewBox="-200 -60 400 120" aria-hidden="true">
+      <ellipse rx="20" ry="5" />
+      <ellipse rx="20" ry="5" />
+      <ellipse rx="20" ry="5" />
+    </svg>
+    <p class="loader__word" data-loader-word>
+      <span>AgroHydro</span> <span class="mono">Telemetry</span>
+    </p>
+  </div>
+  <button class="loader__skip" data-loader-skip tabindex="-1">Skip intro</button>
+</div>
+
+<style>
+  .loader {
+    position: fixed; inset: 0; z-index: 100;
+    display: grid; place-items: center;
+    background: var(--paper);
+    --r: 0px;
+    -webkit-mask: radial-gradient(circle at 50% 66%, transparent var(--r), #000 calc(var(--r) + 1px));
+    mask: radial-gradient(circle at 50% 66%, transparent var(--r), #000 calc(var(--r) + 1px));
+  }
+  html:not(.js) .loader, html.no-motion .loader { display: none; }
+  .loader__stage { position: relative; width: min(46vw, 230px); aspect-ratio: 200 / 240; }
+  .loader__logo { position: absolute; inset: 0; }
+  .loader__fall {
+    position: absolute; left: 50%; top: 0; width: 18%;
+    translate: -50% 0; opacity: 0;
+  }
+  .loader__ripples {
+    position: absolute; left: 50%; top: 100%;
+    width: 420%; translate: -50% -50%;
+    overflow: visible; fill: none; stroke: var(--water-600); stroke-width: 1.4;
+  }
+  .loader__ripples ellipse { opacity: 0; }
+  .loader__word {
+    position: absolute; left: 50%; top: calc(100% + 2.2rem); translate: -50% 0;
+    white-space: nowrap;
+    font-family: var(--font-serif); font-size: 1.5rem; color: var(--ink);
+  }
+  .loader__word .mono { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--olive-700); vertical-align: middle; }
+  .loader__skip {
+    position: absolute; right: 1.5rem; bottom: 1.5rem;
+    border: 0; background: none; padding: 0.6rem 0.8rem;
+    font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .loader__skip:hover { color: var(--ink); }
+</style>

@@ -1,0 +1,61 @@
+---
+/**
+ * AgroHydro droplet mark — hand-redrawn as an animatable SVG.
+ * Every stroke is a separate element so GSAP can draw it in sequence.
+ * Classes: .lg-drop (outline) .lg-water (inner lines) .lg-stem .lg-leaf .lg-olive
+ */
+interface Props { class?: string; title?: string; decorative?: boolean }
+const { class: cls = '', title = 'AgroHydro Telemetry', decorative = false } = Astro.props;
+
+const leaf = 'M0 0 C8 -7.5 22 -8.5 31 0 C22 8.5 8 7.5 0 0 Z';
+const rib = 'M3 0 L25 0';
+// [x, y, rotation°, scale]
+const leavesLeft: [number, number, number, number][] = [
+  [93, 90, -48, 1], [85, 98, -140, 0.95], [73, 114, -22, 1], [67, 129, -168, 1],
+  [63, 148, -8, 0.95], [63, 164, 168, 1], [69, 182, 18, 0.9], [80, 197, 152, 0.95],
+];
+const leavesRight: [number, number, number, number][] = [
+  [150, 134, -92, 0.85], [150, 149, -18, 0.9], [147, 160, -158, 0.85],
+  [144, 176, 8, 0.9], [135, 192, -168, 0.85], [121, 205, 18, 0.85],
+];
+const olives: [number, number, number][] = [[80, 108, -20], [56, 140, 10], [75, 172, -10], [137, 186, 15]];
+---
+<svg
+  class={`logo ${cls}`}
+  viewBox="0 0 200 240"
+  xmlns="http://www.w3.org/2000/svg"
+  role={decorative ? undefined : 'img'}
+  aria-hidden={decorative ? 'true' : undefined}
+  aria-label={decorative ? undefined : title}
+>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="lg-drop" stroke="var(--olive-700)" stroke-width="2.4"
+      d="M100 12 C82 50 36 100 36 158 C36 194 64 222 100 222 C136 222 164 194 164 158 C164 100 118 50 100 12 Z" />
+    <g class="lg-waterg" stroke="var(--water-400)" stroke-width="1.8">
+      <path class="lg-water" d="M110 40 C130 72 150 104 151 150 C152 186 130 208 100 210" />
+      <path class="lg-water" d="M106 62 C122 88 138 116 139 152 C140 180 122 197 98 198" />
+      <path class="lg-water" d="M58 186 C72 202 96 210 122 204" />
+    </g>
+    <path class="lg-stem" stroke="var(--olive-700)" stroke-width="2"
+      d="M122 219 C90 214 64 190 62 154 C61 126 75 105 96 88" />
+    <path class="lg-stem" stroke="var(--olive-700)" stroke-width="2"
+      d="M98 214 C126 212 145 192 150 162 C152 152 152 142 150 132" />
+  </g>
+  <g class="lg-leaves">
+    {[...leavesLeft, ...leavesRight].map(([x, y, r, s]) => (
+      <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s * 0.86})`}>
+        <g class="lg-leaf">
+          <path d={leaf} fill="var(--leaf-300)" stroke="var(--olive-700)" stroke-width="1.5" stroke-linejoin="round" />
+          <path d={rib} fill="none" stroke="var(--olive-700)" stroke-width="0.9" stroke-linecap="round" opacity="0.7" />
+        </g>
+      </g>
+    ))}
+  </g>
+  <g class="lg-olives">
+    {olives.map(([x, y, r]) => (
+      <g transform={`translate(${x} ${y}) rotate(${r})`}>
+        <ellipse class="lg-olive" rx="5.2" ry="6.4" fill="var(--leaf-400)" stroke="var(--olive-700)" stroke-width="1.4" />
+      </g>
+    ))}
+  </g>
+</svg>

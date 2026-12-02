@@ -1,0 +1,204 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Loader from '../components/Loader.astro';
+
+interface Props { title?: string; description?: string; loader?: boolean }
+const {
+  title = 'AgroHydro Telemetry — Irrigation decisions for Tuscan cooperatives',
+  description = 'Satellite imagery, weather data and member plot boundaries in one view for the cooperative agronomist — and one short WhatsApp message for the grower. Zero hardware.',
+  loader = false,
+} = Astro.props;
+const path = Astro.url.pathname;
+const home = path === '/' ? '' : '/';
+const nav = [
+  { href: `${home}#how`, label: 'How it works' },
+  { href: `${home}#demo`, label: 'Demo' },
+  { href: `${home}#records`, label: 'Records' },
+  { href: `${home}#pilot`, label: 'Pilot' },
+  { href: '/team', label: 'Team' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5f2ea" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-motion');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {loader && <Loader />}
+
+    <header class="nav" data-nav>
+      <div class="nav__inner">
+        <a href="/" class="nav__brand" aria-label="AgroHydro Telemetry — home">
+          <Logo class="nav__logo" decorative />
+          <span class="nav__word">AgroHydro<span>Telemetry</span></span>
+        </a>
+        <nav aria-label="Primary">
+          <ul class="nav__links">
+            {nav.map((n) => <li><a href={n.href} class="nav__link">{n.label}</a></li>)}
+          </ul>
+        </nav>
+        <a href="/contact" class="btn nav__cta" data-magnetic>Request a demo</a>
+        <button class="nav__toggle" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+          <span class="sr-only">Menu</span><i></i><i></i>
+        </button>
+      </div>
+      <div class="nav__sheet" id="mobile-menu" hidden data-menu>
+        <ul>
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <div class="footer__mark" data-footer-drop><Logo decorative /></div>
+          <p class="footer__tag">The satellite shows where to look.<br /><em>The soil decides.</em></p>
+        </div>
+        <div>
+          <h2 class="footer__h">Product</h2>
+          <ul>
+            <li><a href={`${home}#how`}>How it works</a></li>
+            <li><a href={`${home}#demo`}>Live demo</a></li>
+            <li><a href={`${home}#records`}>Records &amp; export</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer__h">Company</h2>
+          <ul>
+            <li><a href={`${home}#pilot`}>The pilot</a></li>
+            <li><a href="/team">Team</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer__h">Data sources</h2>
+          <ul class="footer__src">
+            <li>Copernicus Sentinel-2</li>
+            <li>Open-Meteo</li>
+            <li>AGEA / CAP parcels</li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer__base">
+        <span>© {new Date().getFullYear()} AgroHydro Telemetry</span>
+        <span>Siena · Chianti · Toscana</span>
+        <span class="mono">Alerts are guidance, not commands.</span>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/site.js';
+    </script>
+  </body>
+</html>
+
+<style>
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    padding: 0.9rem var(--gutter);
+    transition: transform var(--dur-md) var(--ease-out);
+  }
+  .nav.is-hidden { transform: translateY(-110%); }
+  .nav__inner {
+    max-width: var(--maxw); margin-inline: auto;
+    display: flex; align-items: center; gap: 1.5rem;
+    padding: 0.5rem 0.55rem 0.5rem 1rem;
+    border-radius: 999px;
+    transition: background var(--dur-md), box-shadow var(--dur-md), backdrop-filter var(--dur-md);
+  }
+  .nav.is-scrolled .nav__inner {
+    background: rgb(245 242 234 / 0.78);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    box-shadow: 0 0 0 1px rgb(35 48 29 / 0.07), var(--shadow-sm);
+  }
+  .nav__brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; margin-right: auto; }
+  .nav__brand :global(.nav__logo) { width: 30px; height: auto; }
+  .nav__word { font-family: var(--font-serif); font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1; }
+  .nav__word span { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; margin-left: 0.45rem; color: var(--olive-700); vertical-align: middle; }
+  .nav__links { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+  .nav__link {
+    position: relative; display: block; padding: 0.55rem 0.85rem;
+    font-size: 0.92rem; text-decoration: none; color: var(--ink-2);
+    border-radius: 999px;
+    transition: color var(--dur-sm), background var(--dur-sm);
+  }
+  .nav__link:hover { color: var(--ink); background: rgb(35 48 29 / 0.05); }
+  .nav__cta { min-height: 42px; padding: 0.55rem 1.1rem; font-size: 0.9rem; }
+  .nav__toggle { display: none; }
+  .nav__sheet { display: none; }
+
+  @media (max-width: 900px) {
+    .nav__links, .nav__cta { display: none; }
+    .nav__toggle {
+      display: grid; place-content: center; gap: 6px;
+      width: 46px; height: 46px; border: 0; border-radius: 50%;
+      background: var(--olive-800);
+    }
+    .nav__toggle i { display: block; width: 18px; height: 1.5px; background: var(--paper); transition: transform var(--dur-sm) var(--ease-out); }
+    .nav__toggle[aria-expanded='true'] i:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .nav__toggle[aria-expanded='true'] i:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+    .nav__sheet:not([hidden]) {
+      display: block; margin-top: 0.6rem; padding: 1rem;
+      border-radius: var(--radius-lg); background: var(--paper);
+      box-shadow: var(--shadow-lg);
+    }
+    .nav__sheet ul { list-style: none; margin: 0; padding: 0; }
+    .nav__sheet a {
+      display: block; padding: 0.85rem 0.75rem; text-decoration: none;
+      font-family: var(--font-serif); font-size: 1.6rem;
+      border-bottom: 1px solid var(--paper-3);
+    }
+    .nav__sheet li:last-child a { border-bottom: 0; }
+  }
+
+  .footer {
+    position: relative; z-index: 2;
+    background: var(--olive-900); color: var(--paper-2);
+    padding: 5rem 0 2rem;
+  }
+  .footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; }
+  .footer__mark { width: 64px; margin-bottom: 1.25rem; }
+  .footer__mark :global(.logo) { --olive-700: #b3c79a; --leaf-300: #56703d; --leaf-400: #8faa6e; }
+  .footer__tag { font-family: var(--font-serif); font-size: 1.6rem; line-height: 1.2; }
+  .footer__tag em { color: var(--leaf-300); }
+  .footer__h { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--leaf-300); margin-bottom: 1rem; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+  .footer a { text-decoration: none; opacity: 0.85; transition: opacity var(--dur-sm); }
+  .footer a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+  .footer__src li { opacity: 0.85; }
+  .footer__base {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+    margin-top: 4rem; padding-top: 1.5rem;
+    border-top: 1px solid rgb(245 242 234 / 0.12);
+    font-size: 0.85rem; opacity: 0.7;
+  }
+  @media (max-width: 800px) {
+    .footer__grid { grid-template-columns: 1fr 1fr; }
+    .footer__brand { grid-column: 1 / -1; }
+  }
+</style>

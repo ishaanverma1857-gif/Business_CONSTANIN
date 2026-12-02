@@ -1,0 +1,60 @@
+---
+const goals = [
+  { n: 7, c: '#e5ad06', t: 'Affordable and Clean Energy', link: 'Direct', d: 'Fewer unnecessary pump runs means less energy spent lifting water that the soil didn’t need.' },
+  { n: 12, c: '#bf8b2e', t: 'Responsible Consumption and Production', link: 'Direct', d: 'Water is used where a field check shows it’s needed, and each decision is recorded.' },
+  { n: 2, c: '#dda63a', t: 'Zero Hunger', link: 'Indirect', d: 'Catching real crop water stress earlier helps protect olive and grape harvests.' },
+  { n: 17, c: '#19486a', t: 'Partnerships for the Goals', link: 'Indirect', d: 'Public EU data, private software and farmer cooperatives working as one system.' },
+];
+---
+<section class="section impact" id="impact">
+  <div class="container">
+    <div class="impact__head">
+      <p class="eyebrow">Impact</p>
+      <h2 class="h-section" data-split>Built around four <em>Sustainable Development Goals.</em></h2>
+    </div>
+    <ul class="impact__grid">
+      {goals.map((g) => (
+        <li class="sdg" style={`--c:${g.c}`} data-reveal>
+          <button class="sdg__inner" type="button" aria-label={`SDG ${g.n}: ${g.t}. ${g.link} contribution. ${g.d}`} data-flip>
+            <span class="sdg__face sdg__front" aria-hidden="true">
+              <span class="sdg__n">{g.n}</span>
+              <span class="sdg__t">{g.t}</span>
+              <span class="sdg__link mono">{g.link} · tap to read</span>
+            </span>
+            <span class="sdg__face sdg__back" aria-hidden="true">
+              <span class="mono">SDG {g.n} · {g.link}</span>
+              <span class="sdg__d">{g.d}</span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .impact__head { display: grid; gap: 1.3rem; max-width: 760px; }
+  .impact__grid { list-style: none; margin: clamp(3rem, 6vw, 4.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .sdg { perspective: 1000px; }
+  .sdg__inner {
+    position: relative; display: block; width: 100%; aspect-ratio: 4 / 5;
+    padding: 0; border: 0; background: none; text-align: left;
+    transform-style: preserve-3d;
+    transition: transform 0.8s var(--ease-out);
+  }
+  .sdg:hover .sdg__inner, .sdg__inner:focus-visible, .sdg__inner.is-flipped { transform: rotateY(180deg); }
+  .sdg__face {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    padding: 1.5rem; border-radius: var(--radius-lg);
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  }
+  .sdg__front { background: var(--c); color: #fff; }
+  .sdg__n { font-family: var(--font-serif); font-size: 5rem; line-height: 0.9; }
+  .sdg__t { margin-top: auto; font-family: var(--font-serif); font-size: 1.45rem; line-height: 1.1; }
+  .sdg__link { margin-top: 0.8rem; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+  .sdg__back { transform: rotateY(180deg); background: #fff; border: 2px solid var(--c); justify-content: space-between; }
+  .sdg__back .mono { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .sdg__d { font-family: var(--font-serif); font-size: 1.3rem; line-height: 1.25; color: var(--ink); }
+  @media (max-width: 960px) { .impact__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .sdg__n { font-size: 3.6rem; } .sdg__t { font-size: 1.15rem; } .sdg__d { font-size: 1.05rem; } .sdg__face { padding: 1.1rem; } }
+</style>

@@ -1,0 +1,173 @@
+---
+import Logo from './Logo.astro';
+const sources = [
+  { id: 's1', y: 120, t: 'Copernicus Sentinel-2', d: 'Free EU satellite images showing crop condition and possible water stress.', tag: 'Every ~5 days', icon: 'sat' },
+  { id: 's2', y: 320, t: 'Open-Meteo ET₀', d: 'Free weather data: rainfall, forecast heat and how much water crops lose each day.', tag: 'Hourly', icon: 'cloud' },
+  { id: 's3', y: 520, t: 'CAP / AGEA parcels', d: 'Official field boundaries, shared with each member’s consent.', tag: 'Per season', icon: 'map' },
+];
+const outputs = [
+  { id: 'o1', y: 190, t: 'Cooperative agronomist', d: 'One dashboard for every member plot, with the reason for each flag and dated records ready to export.', tag: 'Web dashboard' },
+  { id: 'o2', y: 450, t: 'Member grower', d: 'One short message in plain Italian: which plot, what to check, what to do next.', tag: 'WhatsApp' },
+];
+const paths = [
+  'M300 120 C385 120 375 292 450 300',
+  'M300 320 C370 320 380 320 450 320',
+  'M300 520 C385 520 375 348 450 340',
+  'M750 300 C830 300 820 190 900 190',
+  'M750 340 C830 340 820 450 900 450',
+  'M600 512 L600 410',
+];
+const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+---
+<section class="section how" id="how" data-how>
+  <div class="container">
+    <div class="how__head">
+      <p class="eyebrow">How it works</p>
+      <h2 class="h-section" data-split>Three free public sources. <em>One clear reason to look.</em></h2>
+      <p class="lede">No probes, no batteries, nothing to install in the field. AgroHydro reads public data the EU already publishes and turns it into a short list of plots worth checking.</p>
+    </div>
+
+    <div class="how__stage" data-how-stage>
+      <svg class="how__wires" viewBox="0 0 1200 640" aria-hidden="true">
+        {paths.map((d, i) => (
+          <>
+            <path d={d} class="how__wire-bg" />
+            <path d={d} class={`how__wire ${i === 5 ? 'how__wire--dash' : ''}`} data-wire={i} />
+          </>
+        ))}
+        <g data-particles></g>
+      </svg>
+
+      <ol class="how__col how__col--src">
+        {sources.map((s, i) => (
+          <li class="how__card" style={`top:${pct(s.y, 640)}`} data-how-src>
+            <span class="how__icon" aria-hidden="true">
+              {s.icon === 'sat' && <svg viewBox="0 0 24 24"><rect x="9" y="8" width="6" height="8" rx="1" /><rect x="2" y="10" width="6" height="4" /><rect x="16" y="10" width="6" height="4" /><path d="M12 16v3M9 21h6" /></svg>}
+              {s.icon === 'cloud' && <svg viewBox="0 0 24 24"><path d="M7 17a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.2A3.5 3.5 0 1 1 17.5 17Z" /><path d="M9 20l1-2M13 20l1-2" /></svg>}
+              {s.icon === 'map' && <svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2Z" /><path d="M9 4v14M15 6v14" /></svg>}
+            </span>
+            <div>
+              <span class="how__step mono">Source {i + 1} · {s.tag}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="how__model" data-how-model>
+        <div class="how__model-glow" aria-hidden="true"></div>
+        <Logo class="how__model-logo" decorative />
+        <span class="how__step mono">Our engine</span>
+        <h3>AgroHydro model</h3>
+        <p>Combines the three sources for each parcel and estimates how much water it needs.</p>
+        <div class="how__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="how__calib" data-how-calib>
+        <span class="mono">4 pilot calibration meters</span>
+        <p>Check and improve accuracy · pilot farms only</p>
+      </div>
+
+      <ul class="how__col how__col--out">
+        {outputs.map((o) => (
+          <li class="how__card how__card--out" style={`top:${pct(o.y, 640)}`} data-how-out>
+            <div>
+              <span class="how__step mono">{o.tag}</span>
+              <h3>{o.t}</h3>
+              <p>{o.d}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <p class="how__foot mono" data-reveal>Zero hardware for growers · Alerts are guidance, not commands · Sold to cooperatives as a yearly licence</p>
+  </div>
+</section>
+
+<style>
+  .how__head { max-width: 760px; display: grid; gap: 1.3rem; }
+  .how__stage {
+    position: relative;
+    aspect-ratio: 1200 / 640;
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  .how__wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .how__wire-bg { fill: none; stroke: var(--paper-3); stroke-width: 2; }
+  .how__wire { fill: none; stroke: var(--olive-700); stroke-width: 2; stroke-linecap: round; }
+  .how__wire--dash { stroke-dasharray: 5 6; stroke: var(--water-600); }
+  .how__wires :global(.particle) { fill: var(--water-600); }
+  .how__wires :global(.particle--warm) { fill: var(--olive-600); }
+
+  .how__col { list-style: none; margin: 0; padding: 0; }
+  .how__card {
+    position: absolute; width: 25%;
+    translate: 0 -50%;
+    display: flex; gap: 0.9rem; align-items: flex-start;
+    padding: 1.1rem 1.2rem;
+    background: #fbf9f4;
+    border: 1px solid var(--paper-3);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  .how__col--src .how__card { left: 0; }
+  .how__card--out { right: 0; border-color: #e7d6ad; background: #fdf7ea; }
+  .how__card h3 { font-family: var(--font-sans); font-weight: 600; font-size: 1rem; letter-spacing: 0; margin: 0.2rem 0 0.25rem; }
+  .how__card p { font-size: 0.86rem; color: var(--ink-2); line-height: 1.45; }
+  .how__step { font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--olive-700); }
+  .how__card--out .how__step { color: #9a6413; }
+  .how__icon { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--water-200); }
+  .how__icon svg { width: 20px; height: 20px; fill: none; stroke: var(--olive-800); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+
+  .how__model {
+    position: absolute; left: 37.5%; top: 50%; width: 25%;
+    translate: 0 -50%;
+    padding: 1.4rem 1.4rem 1.2rem;
+    text-align: center;
+    background: #eef3e6;
+    border: 1.5px solid var(--olive-700);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+  .how__model-glow {
+    position: absolute; inset: -14px; z-index: -1; border-radius: 30px;
+    background: radial-gradient(closest-side, rgb(143 179 188 / 0.55), transparent);
+    opacity: 0;
+  }
+  .how__model :global(.how__model-logo) { width: 40px; margin: 0 auto 0.6rem; }
+  .how__model h3 { font-size: 1.5rem; margin: 0.25rem 0 0.4rem; }
+  .how__model p { font-size: 0.86rem; color: var(--ink-2); line-height: 1.45; }
+  .how__bars { display: flex; justify-content: center; align-items: flex-end; gap: 4px; height: 18px; margin-top: 0.9rem; }
+  .how__bars i { width: 4px; height: 100%; border-radius: 2px; background: var(--olive-600); transform-origin: bottom; animation: bars 1.2s var(--ease-in-out) infinite; }
+  .how__bars i:nth-child(2) { animation-delay: 0.15s; }
+  .how__bars i:nth-child(3) { animation-delay: 0.3s; }
+  .how__bars i:nth-child(4) { animation-delay: 0.45s; }
+  .how__bars i:nth-child(5) { animation-delay: 0.6s; }
+  @keyframes bars { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+
+  .how__calib {
+    position: absolute; left: 40%; width: 20%; top: 87.5%;
+    translate: 0 -50%;
+    padding: 0.7rem 0.9rem; text-align: center;
+    border: 1.5px dashed var(--water-600); border-radius: var(--radius);
+    background: var(--paper);
+  }
+  .how__calib .mono { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; }
+  .how__calib p { font-size: 0.75rem; color: var(--ink-3); }
+
+  .how__foot { margin-top: 3rem; text-align: center; font-size: 0.75rem; letter-spacing: 0.06em; color: var(--ink-3); }
+
+  @media (max-width: 1000px) {
+    .how__stage { aspect-ratio: auto; display: grid; gap: 1rem; }
+    .how__wires { display: none; }
+    .how__col { display: grid; gap: 0.75rem; }
+    .how__card, .how__model, .how__calib { position: relative; inset: auto; width: auto; translate: none; }
+    .how__col--src { order: 1; } .how__model { order: 2; } .how__calib { order: 3; } .how__col--out { order: 4; }
+    .how__model::before, .how__col--out::before {
+      content: ''; display: block; width: 2px; height: 28px; margin: -0.5rem auto 0.5rem;
+      background: var(--olive-700);
+    }
+    .how__model::before { position: absolute; top: -1.6rem; left: 50%; margin: 0; }
+  }
+</style>

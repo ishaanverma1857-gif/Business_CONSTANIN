@@ -1,0 +1,103 @@
+---
+const problems = [
+  {
+    k: '01',
+    t: 'CAP subsidy risk',
+    d: 'Without dated records of how water was used, smallholders risk fines or cuts to their Common Agricultural Policy payments.',
+  },
+  {
+    k: '02',
+    t: 'Wasted pumping spend',
+    d: 'Starting the pump on a block that is still moist costs energy, water and an hour of the morning.',
+  },
+  {
+    k: '03',
+    t: 'Crop water stress',
+    d: 'Miss the block that really is drying out, and the olives and vines pay for it later in the season.',
+  },
+];
+---
+<section class="section morning" id="morning">
+  <div class="container morning__grid">
+    <div class="morning__clock" aria-hidden="true">
+      <svg viewBox="0 0 220 220" class="morning__dial">
+        <circle cx="110" cy="110" r="96" fill="none" stroke="var(--paper-3)" stroke-width="10" />
+        <circle class="morning__arc" data-heat-arc cx="110" cy="110" r="96" fill="none" stroke="var(--terracotta)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="62" transform="rotate(-90 110 110)" />
+        <g class="morning__sun" data-heat-sun>
+          <circle cx="110" cy="92" r="20" fill="#f3d9a4" stroke="var(--olive-800)" stroke-width="1.6" />
+          {Array.from({ length: 10 }).map((_, i) => (
+            <line x1="110" y1="62" x2="110" y2="54" stroke="var(--olive-800)" stroke-width="1.6" stroke-linecap="round" transform={`rotate(${i * 36} 110 92)`} />
+          ))}
+        </g>
+      </svg>
+      <div class="morning__temp">
+        <span class="mono">06:40 · near Siena · forecast max</span>
+        <strong><span data-heat-num>34</span>°C</strong>
+      </div>
+    </div>
+
+    <div class="morning__copy">
+      <p class="eyebrow">The decision</p>
+      <p class="morning__big" data-words>
+        On a hot morning near Siena, a grower has a practical decision to make. Which block needs checking first —
+        and is it worth starting the pump?
+      </p>
+    </div>
+  </div>
+
+  <div class="container">
+    <ul class="morning__cards">
+      {problems.map((p) => (
+        <li class="morning__card" data-reveal>
+          <span class="mono morning__k">{p.k}</span>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .morning__grid {
+    display: grid; grid-template-columns: minmax(220px, 0.8fr) 2fr;
+    gap: clamp(2rem, 6vw, 6rem); align-items: center;
+  }
+  .morning__clock { position: relative; max-width: 280px; }
+  .morning__dial { width: 100%; }
+  .morning__temp { margin-top: 1rem; display: grid; gap: 0.2rem; }
+  .morning__temp .mono { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .morning__temp strong { font-family: var(--font-serif); font-weight: 400; font-size: 3.4rem; line-height: 1; color: var(--terracotta); }
+  .morning__sun { transform-box: fill-box; transform-origin: center; }
+  .morning__big {
+    margin-top: 1.5rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 1.1rem + 2.6vw, 3.3rem);
+    line-height: 1.15; letter-spacing: -0.015em;
+  }
+  .morning__big :global(.w) { opacity: 0.16; transition: none; }
+  html:not(.js) .morning__big :global(.w), html.no-motion .morning__big :global(.w) { opacity: 1; }
+
+  .morning__cards {
+    list-style: none; margin: clamp(4rem, 8vw, 7rem) 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+  }
+  .morning__card {
+    position: relative;
+    padding: 2rem 1.75rem 2.2rem;
+    border-radius: var(--radius-lg);
+    background: var(--paper-2);
+    border: 1px solid var(--paper-3);
+    transition: transform var(--dur-md) var(--ease-out), box-shadow var(--dur-md) var(--ease-out), background var(--dur-md);
+  }
+  .morning__card:hover { transform: translateY(-6px); box-shadow: var(--shadow); background: #fbf9f4; }
+  .morning__k { font-size: 0.72rem; color: var(--olive-700); }
+  .morning__card h3 { font-size: 1.7rem; margin: 2.5rem 0 0.75rem; }
+  .morning__card p { color: var(--ink-2); }
+
+  @media (max-width: 860px) {
+    .morning__grid { grid-template-columns: 1fr; }
+    .morning__clock { max-width: 200px; }
+    .morning__cards { grid-template-columns: 1fr; }
+  }
+</style>

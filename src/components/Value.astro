@@ -1,0 +1,93 @@
+---
+---
+<section class="section value" id="value">
+  <div class="container">
+    <div class="value__head">
+      <p class="eyebrow">Zero hardware</p>
+      <h2 class="h-section" data-split>No probes. No batteries. <em>Nothing to install.</em></h2>
+      <p class="lede">One yearly licence covers every member of the cooperative. Growers keep using the phone already in their pocket.</p>
+    </div>
+
+    <div class="value__grid">
+      <article class="vcard vcard--us" data-reveal>
+        <span class="mono vcard__k">AgroHydro Telemetry</span>
+        <p class="vcard__big">€<span data-count="4500" data-format="thousands">4,500</span></p>
+        <p class="vcard__unit">per cooperative · per year</p>
+        <ul class="vcard__list">
+          <li>Covers every member plot</li>
+          <li>Software only — dashboard + WhatsApp</li>
+          <li>30-day B2B invoice</li>
+        </ul>
+      </article>
+
+      <article class="vcard vcard--probe" data-reveal>
+        <span class="mono vcard__k">Typical hardware alternative</span>
+        <p class="vcard__big">$<span data-count="950">950</span>–<span data-count="1790" data-format="thousands">1,790</span></p>
+        <p class="vcard__unit">per soil probe · before installation</p>
+        <ul class="vcard__list">
+          <li>One device per monitored spot</li>
+          <li>Installation, batteries &amp; maintenance</li>
+          <li>Field logistics for every farm</li>
+        </ul>
+      </article>
+
+      <div class="calc" data-calc>
+        <label for="members" class="calc__label">Members in your cooperative <output data-calc-members>40</output></label>
+        <input id="members" type="range" min="5" max="200" step="1" value="40" data-calc-range />
+        <div class="calc__row">
+          <div>
+            <span class="mono">AgroHydro per member / year</span>
+            <strong>€<span data-calc-us>113</span></strong>
+          </div>
+          <div>
+            <span class="mono">One probe per member, up front</span>
+            <strong>$950–1,790</strong>
+          </div>
+        </div>
+        <div class="calc__bars" aria-hidden="true">
+          <div class="calc__bar"><i data-calc-bar-us></i><span>AgroHydro</span></div>
+          <div class="calc__bar calc__bar--probe"><i data-calc-bar-probe></i><span>Probe (low end)</span></div>
+        </div>
+        <p class="calc__note">Illustrative only. Probe range from the CropX Apex listing (NSW DPIRD AgTech directory); excludes installation and running costs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .value__head { display: grid; gap: 1.3rem; max-width: 760px; }
+  .value__grid { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 1.25rem; margin-top: clamp(3rem, 6vw, 4.5rem); align-items: stretch; }
+  .vcard { padding: 2rem 1.75rem; border-radius: var(--radius-lg); border: 1px solid var(--paper-3); background: #fbf9f4; }
+  .vcard--us { background: var(--olive-800); color: var(--paper); border-color: transparent; }
+  .vcard__k { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; }
+  .vcard__big { margin-top: 2.2rem; white-space: nowrap; font-family: var(--font-serif); font-size: clamp(2.2rem, 1.5rem + 1.9vw, 3.4rem); line-height: 1; letter-spacing: -0.02em; }
+  .vcard__unit { margin-top: 0.4rem; font-size: 0.9rem; opacity: 0.8; }
+  .vcard__list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0.6rem; font-size: 0.93rem; }
+  .vcard__list li { display: flex; gap: 0.6rem; }
+  .vcard__list li::before { content: ''; flex: none; width: 16px; height: 16px; margin-top: 0.25rem; border-radius: 50%; background: var(--leaf-300) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%231d2818' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+  .vcard--probe .vcard__list li::before { background: var(--paper-3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 8h6' fill='none' stroke='%235f6a55' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+
+  .calc { display: flex; flex-direction: column; gap: 1rem; padding: 1.75rem; border-radius: var(--radius-lg); background: #fff; box-shadow: var(--shadow); }
+  .calc__label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; }
+  .calc__label output { font-family: var(--font-serif); font-weight: 400; font-size: 2rem; color: var(--olive-700); }
+  input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }
+  input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--olive-700) var(--p, 18%), var(--paper-3) var(--p, 18%)); }
+  input[type='range']::-moz-range-track { height: 4px; border-radius: 4px; background: var(--paper-3); }
+  input[type='range']::-moz-range-progress { height: 4px; border-radius: 4px; background: var(--olive-700); }
+  input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -11px; border-radius: 50%; background: #fff; border: 2px solid var(--olive-800); box-shadow: var(--shadow-sm); transition: transform var(--dur-sm) var(--ease-out); }
+  input[type='range']::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--olive-800); }
+  input[type='range']:active::-webkit-slider-thumb { transform: scale(1.15); }
+  .calc__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .calc__row .mono { display: block; font-size: 0.66rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); }
+  .calc__row strong { font-family: var(--font-serif); font-weight: 400; font-size: 1.9rem; }
+  .calc__bars { display: grid; gap: 0.5rem; }
+  .calc__bar { position: relative; height: 28px; border-radius: 6px; background: var(--paper-2); overflow: hidden; }
+  .calc__bar i { position: absolute; inset: 0 auto 0 0; width: 10%; background: var(--olive-700); border-radius: 6px; transition: width var(--dur-md) var(--ease-out); }
+  .calc__bar--probe i { background: var(--terracotta); width: 100%; }
+  .calc__bar span { position: relative; display: block; padding: 0.3rem 0.6rem; font-size: 0.75rem; font-weight: 600; color: #fff; mix-blend-mode: normal; }
+  .calc__bar:not(.calc__bar--probe) span { color: var(--ink); padding-left: calc(var(--w, 10%) + 0.6rem); }
+  .calc__note { margin-top: auto; font-size: 0.75rem; color: var(--ink-3); }
+
+  @media (max-width: 1060px) { .value__grid { grid-template-columns: 1fr 1fr; } .calc { grid-column: 1 / -1; } }
+  @media (max-width: 640px) { .value__grid { grid-template-columns: 1fr; } }
+</style>
