@@ -106,7 +106,7 @@ h1, h2, h3, h4 {
   line-height: 1.05;
   letter-spacing: -0.02em;
   margin: 0;
-  font-variation-settings: 'opsz' 144, 'SOFT' 50;
+  font-variation-settings: 'opsz' 144;
 }
 p { margin: 0; }
 ::selection { background: var(--leaf-300); color: var(--olive-900); }

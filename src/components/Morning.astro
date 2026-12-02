@@ -38,10 +38,10 @@ const problems = [
 
     <div class="morning__copy">
       <p class="eyebrow">The decision</p>
-      <p class="morning__big" data-words>
+      <h2 class="morning__big" data-words>
         On a hot morning near Siena, a grower has a practical decision to make. Which block needs checking first —
         and is it worth starting the pump?
-      </p>
+      </h2>
     </div>
   </div>
 
@@ -75,8 +75,8 @@ const problems = [
     font-size: clamp(1.8rem, 1.1rem + 2.6vw, 3.3rem);
     line-height: 1.15; letter-spacing: -0.015em;
   }
-  .morning__big :global(.w) { opacity: 0.16; transition: none; }
-  html:not(.js) .morning__big :global(.w), html.no-motion .morning__big :global(.w) { opacity: 1; }
+  .morning__big { font-weight: 400; letter-spacing: -0.008em; font-variation-settings: 'opsz' 60; }
+  html.js:not(.no-motion) .morning__big :global(.w) { color: #858a7a; }
 
   .morning__cards {
     list-style: none; margin: clamp(4rem, 8vw, 7rem) 0 0; padding: 0;

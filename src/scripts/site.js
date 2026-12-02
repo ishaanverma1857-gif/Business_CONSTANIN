@@ -81,12 +81,13 @@ function logoTimeline(svg, { speed = 1 } = {}) {
 function initLoader(onDone) {
   const loader = $('[data-loader]');
   if (!loader) return onDone();
-  const seen = sessionStorage.getItem('ah-intro') === '1';
+  let seen = false;
+  try { seen = sessionStorage.getItem('ah-intro') === '1'; } catch (e) { /* storage blocked */ }
   if (reduce || seen) {
     loader.remove();
     return onDone();
   }
-  sessionStorage.setItem('ah-intro', '1');
+  try { sessionStorage.setItem('ah-intro', '1'); } catch (e) { /* storage blocked */ }
   lenis?.stop();
   window.scrollTo(0, 0);
 
@@ -231,6 +232,7 @@ function initSplits() {
     heads.forEach((el) => {
       SplitText.create(el, {
         type: 'lines', mask: 'lines', linesClass: 'line', autoSplit: true,
+        aria: /^H[1-6]$/.test(el.tagName) ? 'auto' : 'none',
         onSplit: (self) => gsap.from(self.lines, {
           yPercent: 105, duration: 1.1, stagger: 0.1, ease: 'expo.out',
           scrollTrigger: el.closest('.tba') ? undefined : { trigger: el, start: 'top 85%', once: true },
@@ -278,7 +280,7 @@ function initMorning() {
   big.innerHTML = words.map((w) => `<span class="w">${w}</span>`).join(' ');
   if (reduce) return;
   gsap.to($$('.w', big), {
-    opacity: 1, stagger: 0.1, ease: 'none',
+    color: '#23301d', stagger: 0.1, ease: 'none',
     scrollTrigger: { trigger: big, start: 'top 78%', end: 'bottom 40%', scrub: true },
   });
   const arc = $('[data-heat-arc]');
