@@ -7,11 +7,12 @@ import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import Loader from '../components/Loader.astro';
 
-interface Props { title?: string; description?: string; loader?: boolean }
+interface Props { title?: string; description?: string; loader?: boolean; darkHero?: boolean }
 const {
   title = 'AgroHydro Telemetry — Irrigation decisions for Tuscan cooperatives',
   description = 'Satellite imagery, weather data and member plot boundaries in one view for the cooperative agronomist — and one short WhatsApp message for the grower. Zero hardware.',
   loader = false,
+  darkHero = false,
 } = Astro.props;
 const path = Astro.url.pathname;
 const home = path === '/' ? '' : '/';
@@ -44,7 +45,7 @@ const nav = [
     <a class="skip-link" href="#main">Skip to content</a>
     {loader && <Loader />}
 
-    <header class="nav" data-nav>
+    <header class={`nav ${darkHero ? 'nav--dark' : ''}`} data-nav>
       <div class="nav__inner">
         <a href="/" class="nav__brand" aria-label="AgroHydro Telemetry — home">
           <Logo class="nav__logo" decorative />
@@ -150,6 +151,13 @@ const nav = [
   .nav__link:hover { color: var(--ink); background: rgb(35 48 29 / 0.05); }
   .nav__cta { min-height: 42px; padding: 0.55rem 1.1rem; font-size: 0.9rem; }
   .nav__toggle { display: none; }
+  .nav--dark:not(.is-scrolled) .nav__word,
+  .nav--dark:not(.is-scrolled) .nav__link { color: var(--paper); }
+  .nav--dark:not(.is-scrolled) .nav__word span { color: var(--leaf-300); }
+  .nav--dark:not(.is-scrolled) .nav__link:hover { background: rgb(245 242 234 / 0.12); }
+  .nav--dark:not(.is-scrolled) .nav__cta { --bg: var(--paper); --fg: var(--olive-900); }
+  .nav--dark:not(.is-scrolled) :global(.nav__logo) { --olive-700: #d3dfc1; --water-400: #cfe0e3; }
+  .nav__word, .nav__link { transition: color var(--dur-md); }
   .nav__sheet { display: none; }
 
   @media (max-width: 900px) {

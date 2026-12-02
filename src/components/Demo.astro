@@ -1,5 +1,7 @@
 ---
 import Logo from './Logo.astro';
+import { Image } from 'astro:assets';
+import soil from '../assets/soil-hand.jpg';
 import { plots } from '../data/plots';
 
 const steps = [
@@ -209,32 +211,12 @@ const msgIt = 'Oliveto Nord · Controllo consigliato\nL’ultima immagine segnal
 
         <!-- ================= FIELD MOMENT ================= -->
         <div class="field" data-field aria-hidden="true">
-          <svg viewBox="0 0 200 200">
-            <circle cx="100" cy="100" r="96" fill="#f3eee0" stroke="var(--olive-700)" stroke-width="1.5" />
-            <clipPath id="field-clip"><circle cx="100" cy="100" r="95" /></clipPath>
-            <g clip-path="url(#field-clip)">
-              <path d="M0 118 C50 110 150 112 200 118 L200 200 L0 200 Z" fill="#8a6a4a" />
-              <path d="M0 118 C50 110 150 112 200 118" fill="none" stroke="#5b4430" stroke-width="1.5" />
-              <path d="M96 118 C92 70 70 50 62 30 M100 118 C104 80 120 60 140 40" stroke="#6b5a45" stroke-width="5" fill="none" stroke-linecap="round" />
-              <g fill="var(--leaf-300)" stroke="var(--olive-700)" stroke-width="1">
-                <ellipse cx="60" cy="36" rx="20" ry="7" transform="rotate(-30 60 36)" />
-                <ellipse cx="80" cy="28" rx="18" ry="6" transform="rotate(20 80 28)" />
-                <ellipse cx="138" cy="42" rx="20" ry="7" transform="rotate(25 138 42)" />
-                <ellipse cx="122" cy="30" rx="16" ry="6" transform="rotate(-20 122 30)" />
-              </g>
-              <path d="M96 118 C90 140 70 150 60 170 M104 118 C110 140 130 152 140 172 M100 120 L100 180" stroke="#4d3a28" stroke-width="2" fill="none" />
-              <!-- hand -->
-              <g data-field-hand>
-                <path d="M126 150 C120 140 122 132 130 132 L150 134 C162 136 172 140 182 146 L200 156 L200 200 L150 200 C140 188 132 170 126 150 Z" fill="#e3b892" stroke="#7a5236" stroke-width="1.5" />
-                <path d="M130 140 L112 138 M132 146 L110 147 M134 153 L114 157" stroke="#7a5236" stroke-width="1.5" stroke-linecap="round" />
-              </g>
-              <g fill="var(--water-400)" stroke="var(--water-600)" stroke-width="1" data-field-drops>
-                <path d="M84 150 c-3 5 -5 7 -5 10 a5 5 0 0 0 10 0 c0 -3 -2 -5 -5 -10z" />
-                <path d="M104 166 c-3 5 -5 7 -5 10 a5 5 0 0 0 10 0 c0 -3 -2 -5 -5 -10z" />
-                <path d="M66 172 c-3 5 -5 7 -5 10 a5 5 0 0 0 10 0 c0 -3 -2 -5 -5 -10z" />
-              </g>
-            </g>
-          </svg>
+          <div class="field__photo">
+            <div class="field__zoom" data-field-hand>
+              <Image src={soil} alt="" widths={[240, 480]} sizes="240px" loading="lazy" />
+            </div>
+            <span class="field__drops" data-field-drops><i></i><i></i><i></i></span>
+          </div>
           <p><span class="mono">In the grove · 07:55</span>Soil near the roots: <b>still moist</b></p>
         </div>
 
@@ -418,7 +400,14 @@ const msgIt = 'Oliveto Nord · Controllo consigliato\nL’ultima immagine segnal
 
   /* Field moment */
   .field { position: absolute; left: 770px; top: 380px; width: 190px; z-index: 3; opacity: 0; }
-  .field svg { filter: drop-shadow(0 18px 30px rgb(29 40 24 / 0.25)); }
+  .field__photo { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 4px solid #fff; box-shadow: 0 18px 40px rgb(29 40 24 / 0.3); }
+  .field__zoom, .field__zoom :global(img) { width: 100%; height: 100%; }
+  .field__zoom :global(img) { object-fit: cover; object-position: 55% 55%; transform: scale(1.9); transform-origin: 55% 58%; }
+  .field__drops { position: absolute; inset: 0; }
+  .field__drops i { position: absolute; width: 14px; height: 14px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: var(--water-400); border: 2px solid #fff; }
+  .field__drops i:nth-child(1) { left: 22%; top: 30%; }
+  .field__drops i:nth-child(2) { left: 70%; top: 24%; }
+  .field__drops i:nth-child(3) { left: 62%; top: 70%; }
   .field p { margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: #fff; box-shadow: var(--shadow); font-size: 13px; text-align: center; }
   .field .mono { display: block; font-size: 10px; color: var(--ink-3); }
 

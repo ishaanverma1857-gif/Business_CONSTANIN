@@ -138,36 +138,46 @@ function initHero() {
   const hero = $('[data-hero]');
   if (!hero) return;
   const title = $('.hero__title', hero);
-  const scene = $('.hero__scene', hero);
-  const tagcard = $('[data-hero-tagcard]', hero);
-  const tag = $('[data-hero-tag]', hero);
+  const media = $('[data-hero-media]', hero);
+  const img = $('img', media);
+  const hud = $('.hero__hud', hero);
+  const scan = $('[data-scan]', hud);
+  const outline = $('[data-plot-outline]', hud);
+  const corners = $('[data-plot-corners]', hud);
+  const cross = $$('.hud__cross', hud);
+  const pin = $('[data-hud-pin]', hud);
+  const pump = $('[data-hud-pump]', hud);
+  const card = $('[data-hud-card]', hero);
+  const pumpCard = $('[data-hud-pump-card]', hero);
+  const pass = $('[data-hud-pass]', hero);
 
-  // place tag card above the flagged parcel (desktop)
-  const placeTag = () => {
-    if (window.innerWidth <= 900) { tagcard.style.left = ''; tagcard.style.top = ''; tagcard.style.translate = ''; return; }
-    const pt = scene.createSVGPoint();
-    pt.x = 785; pt.y = 430;
-    const m = $('line', tag).getScreenCTM();
-    if (!m) return;
+  // pin HTML cards to points inside the photo-aligned SVG
+  const toHero = (x, y) => {
+    const m = hud.getScreenCTM();
+    if (!m) return { x: 0, y: 0 };
+    const pt = hud.createSVGPoint();
+    pt.x = x; pt.y = y;
     const p = pt.matrixTransform(m);
     const hr = hero.getBoundingClientRect();
-    tagcard.style.left = `${p.x - hr.left}px`;
-    tagcard.style.top = `${p.y - hr.top}px`;
-    tagcard.style.translate = '-16% -100%';
+    return { x: p.x - hr.left, y: p.y - hr.top };
   };
-  placeTag();
-  window.addEventListener('resize', placeTag);
+  const place = () => {
+    const a = toHero(945, 390);
+    card.style.left = `${a.x}px`; card.style.top = `${a.y - 14}px`;
+    const b = toHero(1300, 470);
+    pumpCard.style.left = `${b.x}px`; pumpCard.style.top = `${b.y - 6}px`;
+  };
+  place();
+  window.addEventListener('resize', place);
 
   if (reduce) {
-    $$('.parcel', hero).forEach((p) => p.classList.add('is-lit'));
-    gsap.set([tag, tagcard], { opacity: 1, y: 0 });
+    gsap.set([outline, corners, ...cross, pin, pump, card, pumpCard, pass], { opacity: 1 });
     return;
   }
 
-  // initial states
   gsap.set($$('[data-hero-fade], [data-hero-eyebrow]', hero), { opacity: 0, y: 24 });
   gsap.set(title, { opacity: 0 });
-  gsap.set($$('[data-depth]', scene), { opacity: 0 });
+  gsap.set(img, { scale: 1.14, transformOrigin: '50% 50%' });
 
   const intro = () => {
     document.fonts.ready.then(() => {
@@ -176,47 +186,37 @@ function initHero() {
         type: 'lines', mask: 'lines', linesClass: 'line',
         onSplit: (self) => gsap.from(self.lines, { yPercent: 105, duration: 1.15, stagger: 0.11, ease: 'expo.out', delay: 0.15 }),
       });
-      placeTag();
+      place();
     });
-    const tl = gsap.timeline();
-    tl.to($$('[data-depth]', scene), { opacity: 1, duration: 1.4, stagger: 0.12, ease: 'power2.out' }, 0)
-      .from($$('[data-depth]', scene), { y: 60, duration: 1.6, stagger: 0.12, ease: 'expo.out' }, 0)
+    gsap.timeline()
+      .to(img, { scale: 1.04, duration: 2.6, ease: 'power2.out' }, 0)
       .to('[data-hero-eyebrow]', { opacity: 1, y: 0, duration: 0.9 }, 0.1)
       .to($$('[data-hero-fade]', hero), { opacity: 1, y: 0, duration: 1, stagger: 0.12 }, 0.6)
-      .call(startSatellite, [], 0.9);
+      .to(pass, { opacity: 1, duration: 0.6 }, 1.0)
+      .call(startScan, [], 1.2);
   };
 
-  // satellite pass — lights parcels on its first pass
-  function startSatellite() {
-    const sat = $('[data-sat]', scene);
-    const parcels = $$('.parcel', scene);
-    const from = -200, to = 1640, dur = 9;
-    const loop = gsap.timeline({ repeat: -1 });
-    loop.fromTo(sat, { x: from, y: 92 }, { x: to, y: 70, duration: dur, ease: 'none' }, 0);
-    let litOnce = false;
+  function startScan() {
+    // one satellite pass reveals the flagged block, then idle passes every few seconds
     const first = gsap.timeline();
-    parcels.forEach((p) => {
-      const b = p.getBBox();
-      const cx = b.x + b.width / 2;
-      const t = ((cx - from) / (to - from)) * dur;
-      first.call(() => p.classList.add('is-lit'), [], t);
-      if (p.dataset.id === 'nord') {
-        first.to(tag, { opacity: 1, duration: 0.5 }, t + 0.2)
-             .to(tagcard, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, t + 0.35);
-      }
-    });
-    first.eventCallback('onComplete', () => { litOnce = true; });
-    // pause the loop while hero is off-screen
-    ScrollTrigger.create({ trigger: hero, start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? loop.play() : loop.pause()) });
-    return litOnce;
+    first.set(scan, { opacity: 1, x: -40 })
+      .to(scan, { x: 1900, duration: 3.2, ease: 'power1.inOut' })
+      .fromTo(corners, { opacity: 1, drawSVG: '50% 50%' }, { drawSVG: '0% 100%', duration: 0.9, ease: 'power3.out' }, 1.3)
+      .fromTo(outline, { opacity: 0, scale: 1.12, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.8, ease: 'expo.out' }, 1.4)
+      .to(cross, { opacity: 0.9, duration: 0.3 }, 1.7)
+      .to(pin, { opacity: 1, duration: 0.4 }, 1.9)
+      .fromTo(card, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, 2.1)
+      .to(pump, { opacity: 1, duration: 0.4 }, 2.7)
+      .fromTo(pumpCard, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' }, 2.9)
+      .set(scan, { opacity: 0 });
+    const idle = gsap.timeline({ repeat: -1, repeatDelay: 5, delay: 6 });
+    idle.set(scan, { x: -40, opacity: 0.7 }).to(scan, { x: 1900, duration: 3.6, ease: 'none' }).set(scan, { opacity: 0 });
+    ScrollTrigger.create({ trigger: hero, start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? idle.resume() : idle.pause()) });
   }
 
-  // parallax on scroll
-  $$('[data-depth]', scene).forEach((layer) => {
-    const d = parseFloat(layer.dataset.depth);
-    gsap.to(layer, { y: d * 520, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-  });
-  gsap.to($('.hero__content', hero), { y: -80, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+  // scroll: photo drifts slower than content; overlays fade out
+  gsap.to(media, { yPercent: 18, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to([$('.hero__content', hero), $('[data-hero-overlay]', hero)], { y: -90, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '70% top', scrub: true } });
 
   return intro;
 }
@@ -463,6 +463,21 @@ function initMagnetic() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Soil band — frame opens to full bleed as it scrolls in              */
+/* ------------------------------------------------------------------ */
+function initSoil() {
+  const frame = $('[data-soil-frame]');
+  if (!frame || reduce) return;
+  const img = $('img', frame);
+  gsap.fromTo(frame,
+    { clipPath: 'inset(9% 7% 9% 7% round 28px)' },
+    { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: frame, start: 'top 95%', end: 'top 15%', scrub: true } });
+  gsap.fromTo(img, { scale: 1.22, yPercent: -6 }, { scale: 1, yPercent: 6, ease: 'none', scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from($$('[data-soil-fade]', frame), { opacity: 0, y: 24, stagger: 0.15, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: frame, start: 'top 35%', once: true } });
+  gsap.from($('[data-soil-probe]', frame), { opacity: 0, scale: 0.6, duration: 0.8, ease: 'back.out(2)', scrollTrigger: { trigger: frame, start: 'top 30%', once: true } });
+}
+
+/* ------------------------------------------------------------------ */
 /* Boot                                                                */
 /* ------------------------------------------------------------------ */
 initNav();
@@ -473,6 +488,7 @@ initCounters();
 initMorning();
 initHow();
 initDemo({ gsap, ScrollTrigger, reduce });
+initSoil();
 initRecords();
 initCalc();
 initPilot();

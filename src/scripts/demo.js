@@ -99,7 +99,7 @@ export function initDemo({ gsap, ScrollTrigger, reduce }) {
   const typing = $('[data-typing]', root);
   const field = $('[data-field]', root);
   const hand = $('[data-field-hand]', root);
-  const drops = $$('[data-field-drops] path', root);
+  const drops = $$('[data-field-drops] i', root);
   const histNew = $('[data-hist-new]', panel);
   const pinMark = $('[data-map-pin]', root);
 
@@ -138,7 +138,7 @@ export function initDemo({ gsap, ScrollTrigger, reduce }) {
   // 4 · FIELD CHECK
     .addLabel('field', 10)
     .fromTo(field, { opacity: 0, scale: 0.7, rotate: -8 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.7, ease: 'back.out(1.6)' }, 'field')
-    .from(hand, { y: 40, duration: 0.7 }, 'field+=0.3')
+    .from(hand, { scale: 1.35, duration: 1.1, ease: 'power2.out' }, 'field')
     .from(drops, { scale: 0, transformOrigin: '50% 100%', stagger: 0.15, duration: 0.4, ease: 'back.out(3)' }, 'field+=0.8')
     .to(typing, { opacity: 1, duration: 0.25 }, 'field+=1.4')
     .to(typing, { opacity: 0, duration: 0.2 }, 'field+=2.3')
