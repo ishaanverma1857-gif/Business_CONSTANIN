@@ -1,0 +1,190 @@
+---
+import { Picture } from 'astro:assets';
+import grove from '../assets/grove-pump.jpg';
+---
+<section class="hero" id="top" data-hero>
+  <div class="hero__media" data-hero-media>
+    <Picture
+      src={grove}
+      formats={['avif', 'webp']}
+      widths={[800, 1200, 1600]}
+      sizes="100vw"
+      alt="A grower in a straw hat stands beside an irrigation pump at the edge of an olive grove, with vineyards and a hill town near Siena behind him."
+      loading="eager"
+      fetchpriority="high"
+      class="hero__img"
+    />
+    <!-- telemetry overlay, aligned to the photo (same aspect + cover) -->
+    <svg class="hero__hud" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="g-scan" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#cfe0e3" stop-opacity="0" />
+          <stop offset="0.85" stop-color="#cfe0e3" stop-opacity="0.22" />
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0.75" />
+        </linearGradient>
+      </defs>
+      <g class="hud__scan" data-scan>
+        <rect x="-260" y="0" width="260" height="900" fill="url(#g-scan)" />
+        <line x1="0" y1="0" x2="0" y2="900" stroke="#fff" stroke-width="1.5" stroke-opacity="0.9" />
+      </g>
+      <!-- flagged block: satellite reticle over the olive grove -->
+      <g class="hud__target">
+        <rect class="hud__plot" data-plot-outline x="800" y="390" width="290" height="250" rx="6" />
+        <path class="hud__corners" data-plot-corners d="M800 424 V390 H834 M1056 390 H1090 V424 M1090 606 V640 H1056 M834 640 H800 V606" />
+        <line class="hud__cross" x1="931" y1="515" x2="959" y2="515" />
+        <line class="hud__cross" x1="945" y1="501" x2="945" y2="529" />
+      </g>
+      <g class="hud__pin" data-hud-pin>
+        <circle cx="945" cy="515" r="22" class="hud__pulse" />
+        <circle cx="945" cy="515" r="6.5" class="hud__dot" />
+      </g>
+      <!-- pump marker -->
+      <g class="hud__pump" data-hud-pump>
+        <circle cx="1300" cy="600" r="5" class="hud__dot hud__dot--water" />
+        <line x1="1300" y1="600" x2="1300" y2="470" class="hud__leader" />
+      </g>
+    </svg>
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="hero__overlay" data-hero-overlay>
+  <div class="hud-card hud-card--plot" data-hud-card aria-hidden="true">
+    <span class="mono">Oliveto Nord · Olive · Siena</span>
+    <strong>Possible water stress</strong>
+    <span class="hud-card__meta"><span class="status status--check">Check</span><span class="mono">Sentinel-2 · demo</span></span>
+  </div>
+  <div class="hud-card hud-card--pump" data-hud-pump-card aria-hidden="true">
+    <span class="mono">Pump · off</span>
+    <strong>Check the soil first</strong>
+  </div>
+  <p class="hud__pass mono" data-hud-pass aria-hidden="true"><i></i>Sentinel-2 pass · 10:32 CET</p>
+  </div>
+
+  <div class="container hero__content">
+    <p class="eyebrow hero__eyebrow" data-hero-eyebrow>Irrigation decision support · Tuscany</p>
+    <h1 class="h-display hero__title" data-split>The satellite shows where to look. <em>The soil decides.</em></h1>
+    <p class="lede hero__lede" data-hero-fade>
+      AgroHydro Telemetry gives the cooperative agronomist one map of every member plot — and sends growers
+      a single WhatsApp message when a field check is worth their time.
+    </p>
+    <div class="hero__ctas" data-hero-fade>
+      <a href="#demo" class="btn btn--light" data-magnetic>
+        Watch one decision
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+      </a>
+      <a href="#how" class="btn btn--glass">How it works</a>
+    </div>
+  </div>
+
+  <ul class="hero__strip container" data-hero-fade>
+    <li><b>0</b> devices for growers</li>
+    <li><b>3</b> free public data sources</li>
+    <li><b>1</b> short message, only when it matters</li>
+  </ul>
+
+  <a href="#morning" class="hero__scroll" aria-label="Scroll to next section"><span></span></a>
+</section>
+
+<style>
+  .hero {
+    position: relative; z-index: 2;
+    min-height: max(100svh, 720px);
+    display: flex; flex-direction: column;
+    padding-top: clamp(7.5rem, 17vh, 11rem);
+    overflow: hidden;
+    color: var(--paper);
+    background: #2a3322;
+  }
+  .hero__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; will-change: transform; }
+  .hero__media :global(picture), .hero__media :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero__media :global(img) { object-fit: cover; object-position: 50% 50%; }
+  .hero__hud { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero__shade {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(90deg, rgb(18 24 14 / 0.82) 0%, rgb(18 24 14 / 0.55) 38%, rgb(18 24 14 / 0.05) 70%),
+      linear-gradient(0deg, rgb(18 24 14 / 0.55) 0%, transparent 32%),
+      linear-gradient(180deg, rgb(18 24 14 / 0.45) 0%, transparent 22%);
+  }
+
+  .hud__plot { fill: rgb(240 176 74 / 0.1); stroke: #f0b04a; stroke-width: 1.2; stroke-dasharray: 4 6; opacity: 0; }
+  .hud__corners { fill: none; stroke: #f0b04a; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  .hud__cross { stroke: #fff; stroke-width: 1.5; opacity: 0; }
+  .hud__pin, .hud__pump { opacity: 0; }
+  .hud__dot { fill: #f0b04a; stroke: #fff; stroke-width: 2.5; }
+  .hud__dot--water { fill: var(--water-400); }
+  .hud__pulse { fill: none; stroke: #f0b04a; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: hudPulse 2.2s var(--ease-out) infinite; }
+  @keyframes hudPulse { from { transform: scale(0.3); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+  .hud__leader { stroke: #fff; stroke-width: 1.4; stroke-dasharray: 3 4; }
+  .hud__scan { opacity: 0; }
+
+  .hero__overlay { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .hud-card {
+    position: absolute; z-index: 1;
+    display: grid; gap: 0.15rem;
+    padding: 0.75rem 1rem;
+    color: var(--ink);
+    background: rgb(250 248 242 / 0.96);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.25);
+    font-size: 0.82rem;
+    opacity: 0;
+    translate: -50% -100%;
+  }
+  .hud-card .mono { font-size: 0.64rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-3); }
+  .hud-card strong { font-family: var(--font-serif); font-weight: 450; font-size: 1.12rem; line-height: 1.2; }
+  .hud-card__meta { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; }
+  .hud-card--pump { padding: 0.55rem 0.85rem; }
+  .hud-card--pump strong { font-size: 0.98rem; }
+  .hud__pass {
+    position: absolute; right: var(--gutter); top: clamp(6rem, 13vh, 7.5rem); z-index: 1;
+    display: flex; align-items: center; gap: 0.5rem;
+    margin: 0; padding: 0.4rem 0.75rem; border-radius: 999px;
+    background: rgb(18 24 14 / 0.6);
+    font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper);
+    opacity: 0;
+  }
+  .hud__pass i { width: 7px; height: 7px; border-radius: 50%; background: #7fd18a; box-shadow: 0 0 0 0 rgb(127 209 138 / 0.6); animation: live 1.8s infinite; }
+  @keyframes live { 70% { box-shadow: 0 0 0 8px rgb(127 209 138 / 0); } 100% { box-shadow: 0 0 0 0 rgb(127 209 138 / 0); } }
+
+  .hero__content { position: relative; }
+  .hero__eyebrow { color: var(--leaf-300); }
+  .hero__title { max-width: 12.5ch; text-shadow: 0 2px 30px rgb(0 0 0 / 0.25); }
+  .hero__title :global(em) { color: var(--leaf-300); }
+  .hero__lede { margin-top: 1.6rem; max-width: 42ch; color: rgb(245 242 234 / 0.88); }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+  .hero__strip {
+    position: relative;
+    display: flex; flex-wrap: wrap; gap: 0.6rem 0.8rem;
+    margin-top: auto; padding-top: 3rem; padding-bottom: 2.2rem;
+    list-style: none;
+    font-size: 0.9rem;
+  }
+  .hero__strip li {
+    display: flex; align-items: baseline; gap: 0.5rem;
+    padding: 0.45rem 0.95rem; border-radius: 999px;
+    background: rgb(18 24 14 / 0.55);
+    border: 1px solid rgb(245 242 234 / 0.14);
+  }
+  .hero__strip b { font-family: var(--font-serif); font-weight: 500; font-size: 1.25rem; color: var(--leaf-300); }
+
+  .hero__scroll {
+    position: absolute; right: var(--gutter); bottom: 2.4rem;
+    width: 26px; height: 42px; border-radius: 14px;
+    border: 1.5px solid rgb(245 242 234 / 0.8);
+  }
+  .hero__scroll span {
+    position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px;
+    border-radius: 2px; background: var(--paper);
+    animation: wheel 1.8s var(--ease-in-out) infinite;
+  }
+  @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { opacity: 0; } }
+
+  html:not(.js) .hud__plot, html:not(.js) .hud__corners, html:not(.js) .hud__pin { opacity: 1; }
+
+  @media (max-width: 900px) {
+    .hero__shade { background: linear-gradient(180deg, rgb(18 24 14 / 0.7) 0%, rgb(18 24 14 / 0.55) 55%, rgb(18 24 14 / 0.75) 100%); }
+    .hud-card, .hud__pass, .hero__scroll, .hud__target, .hud__pin, .hud__pump { display: none; }
+  }
+</style>

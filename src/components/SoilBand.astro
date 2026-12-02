@@ -1,0 +1,86 @@
+---
+import { Picture } from 'astro:assets';
+import soil from '../assets/soil-hand.jpg';
+---
+<section class="soil" id="soil" data-soil>
+  <div class="soil__frame" data-soil-frame>
+    <Picture
+      src={soil}
+      formats={['avif', 'webp']}
+      widths={[800, 1200, 1600]}
+      sizes="100vw"
+      alt="A grower's open hand holding a clump of dark, moist soil beneath an old olive tree."
+      class="soil__img"
+      loading="lazy"
+    />
+    <div class="soil__shade" aria-hidden="true"></div>
+
+    <div class="soil__probe" data-soil-probe aria-hidden="true">
+      <span class="soil__ring"></span>
+      <span class="soil__label mono">Soil near the roots · moist</span>
+    </div>
+
+    <div class="container soil__copy">
+      <p class="eyebrow soil__eyebrow" data-soil-fade>07:55 · Oliveto Nord · field check</p>
+      <blockquote class="soil__quote">
+        <p lang="it" data-split>“Il terreno è ancora umido. Oggi rimando l’irrigazione.”</p>
+        <footer data-soil-fade>
+          <span>“The soil is still moist. I’ll postpone irrigation today.”</span>
+          <span class="mono">Grower reply · WhatsApp · demonstration</span>
+        </footer>
+      </blockquote>
+      <p class="soil__moral" data-soil-fade>The satellite gave a reason to look at one block. <b>The soil made the decision.</b></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .soil { position: relative; z-index: 2; padding: clamp(2rem, 5vw, 4rem) 0; }
+  .soil__frame {
+    position: relative;
+    min-height: min(92svh, 880px);
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+    color: var(--paper);
+    background: #2b2219;
+    transform-origin: 50% 0%;
+    will-change: transform;
+    border-radius: 0;
+  }
+  .soil__frame :global(picture), .soil__frame :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .soil__frame :global(img) { object-fit: cover; object-position: 60% 50%; }
+  .soil__shade {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(0deg, rgb(20 15 10 / 0.88) 0%, rgb(20 15 10 / 0.45) 38%, transparent 65%),
+      linear-gradient(90deg, rgb(20 15 10 / 0.55) 0%, transparent 55%);
+  }
+  .soil__probe { position: absolute; left: 54%; top: 56%; display: flex; align-items: center; gap: 0.75rem; }
+  .soil__ring {
+    position: relative; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--water-400); border: 3px solid #fff;
+    box-shadow: 0 0 0 0 rgb(143 179 188 / 0.7);
+    animation: soilPing 2.2s var(--ease-out) infinite;
+  }
+  @keyframes soilPing { 70% { box-shadow: 0 0 0 22px rgb(143 179 188 / 0); } 100% { box-shadow: 0 0 0 0 rgb(143 179 188 / 0); } }
+  .soil__label {
+    padding: 0.4rem 0.75rem; border-radius: 999px;
+    background: rgb(250 248 242 / 0.92); color: var(--ink);
+    font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+    box-shadow: 0 8px 30px rgb(0 0 0 / 0.3);
+  }
+  .soil__copy { position: relative; padding-block: clamp(3rem, 8vw, 6rem); }
+  .soil__eyebrow { color: #f0d7a0; }
+  .soil__quote { margin: 1.25rem 0 0; }
+  .soil__quote p { max-width: 17ch; }
+  .soil__quote p { font-family: var(--font-serif); font-size: clamp(2.1rem, 1.3rem + 3.4vw, 4.6rem); line-height: 1.04; letter-spacing: -0.02em; font-style: italic; }
+  .soil__quote footer { display: grid; gap: 0.35rem; margin-top: 1.4rem; max-width: 46ch; }
+  .soil__quote footer span:first-child { font-size: var(--fs-lg); color: rgb(245 242 234 / 0.88); }
+  .soil__quote footer .mono { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(245 242 234 / 0.6); }
+  .soil__moral { margin-top: 2.2rem; max-width: 40ch; padding-top: 1.4rem; border-top: 1px solid rgb(245 242 234 / 0.22); font-size: 1.05rem; color: rgb(245 242 234 / 0.82); }
+  .soil__moral b { color: var(--paper); font-weight: 600; }
+  @media (max-width: 760px) {
+    .soil__probe { left: 40%; top: 30%; }
+    .soil__frame :global(img) { object-position: 58% 40%; }
+  }
+</style>

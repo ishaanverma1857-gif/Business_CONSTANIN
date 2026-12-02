@@ -1,0 +1,35 @@
+---
+import Logo from './Logo.astro';
+interface Props { eyebrow: string; title: string; text: string; tba?: boolean }
+const { eyebrow, title, text, tba = true } = Astro.props;
+---
+<section class="tba">
+  <div class="tba__ripples" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="container tba__inner">
+    <div class="tba__logo" data-tba-logo><Logo decorative /></div>
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="h-display" data-split>{title} {tba && <em>To be announced.</em>}</h1>
+    <p class="lede">{text}</p>
+    <a href="/" class="btn btn--ghost">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+      Back to the homepage
+    </a>
+  </div>
+</section>
+
+<style>
+  .tba { position: relative; z-index: 2; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 8rem 0 5rem; text-align: center; }
+  .tba__inner { position: relative; display: grid; justify-items: center; gap: 1.4rem; }
+  .tba__logo { width: 120px; margin-bottom: 0.5rem; }
+  .tba h1 { max-width: 14ch; }
+  .tba .lede { max-width: 44ch; }
+  .tba__ripples { position: absolute; left: 50%; top: 42%; }
+  .tba__ripples span {
+    position: absolute; width: 1100px; height: 1100px; margin: -550px 0 0 -550px;
+    border-radius: 50%; border: 1px solid var(--water-400);
+    opacity: 0; animation: tbaRipple 7.5s var(--ease-out) infinite;
+  }
+  .tba__ripples span:nth-child(2) { animation-delay: 2.5s; }
+  .tba__ripples span:nth-child(3) { animation-delay: 5s; }
+  @keyframes tbaRipple { 0% { opacity: 0.9; transform: scale(0.05); } 100% { opacity: 0; transform: scale(1); } }
+</style>

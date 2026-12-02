@@ -1,0 +1,131 @@
+---
+const rows = [
+  { date: '14 Jul 2026', plot: 'Oliveto Nord', obs: 'Field check · soil moist near the roots', action: 'Irrigation postponed', src: 'Grower reply (WhatsApp)', kind: 'field', hl: true },
+  { date: '12 Jul 2026', plot: 'Oliveto Nord', obs: 'Possible water stress flagged', action: 'Field check requested', src: 'Sentinel-2 image, 12 Jul', kind: 'sat' },
+  { date: '10 Jul 2026', plot: 'Oliveto Est', obs: 'Irrigation · 22 m³', action: 'Irrigated', src: 'Well meter', kind: 'meter' },
+  { date: '09 Jul 2026', plot: 'Vigna Sud', obs: 'Condition stable', action: 'No action', src: 'Sentinel-2 image, 07 Jul', kind: 'sat' },
+  { date: '02 Jul 2026', plot: 'Oliveto Nord', obs: 'Irrigation · 18 m³', action: 'Irrigated', src: 'Well meter', kind: 'meter' },
+];
+---
+<section class="section records" id="records">
+  <div class="container records__grid">
+    <div class="records__copy">
+      <p class="eyebrow">History &amp; records</p>
+      <h2 class="h-section" data-split>Every decision, <em>dated and sourced.</em></h2>
+      <p class="lede">Staff can review what happened across member plots and export dated records to support the cooperative’s reporting.</p>
+
+      <div class="records__split">
+        <div class="rcard rcard--sat" data-reveal>
+          <span class="rcard__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
+          </span>
+          <div>
+            <h3>Where to look</h3>
+            <p>Satellite and weather data identify which plots deserve a field check. They are <b>never</b> presented as a water volume.</p>
+          </div>
+        </div>
+        <div class="rcard rcard--meter" data-reveal>
+          <span class="rcard__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 13l4-4M8 5h8" /></svg>
+          </span>
+          <div>
+            <h3>What was used</h3>
+            <p>Measured well-meter readings document water abstraction, imported where formal records are required.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rtable" data-rtable>
+      <div class="rtable__bar">
+        <div>
+          <strong>History &amp; records</strong>
+          <span class="mono">Cooperativa Colline Senesi · July 2026</span>
+        </div>
+        <span class="demo-badge">Demo data</span>
+      </div>
+      <div class="rtable__scroll" tabindex="0" aria-label="Demo records table">
+        <table>
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">Plot</th><th scope="col">Observation</th><th scope="col">Action</th><th scope="col">Source</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr class={r.hl ? 'is-hl' : ''} data-row>
+                <td class="mono">{r.date}</td>
+                <td>{r.plot}</td>
+                <td>{r.obs}</td>
+                <td>{r.action}</td>
+                <td><span class={`src src--${r.kind}`}>{r.src}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="rtable__foot">
+        <span class="mono">5 records · water volumes from meters only</span>
+        <div class="rtable__btns">
+          <button class="xbtn" type="button" data-export="csv">
+            <span class="xbtn__fill" aria-hidden="true"></span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 16h12" /></svg>
+            <span class="xbtn__lbl">Export CSV</span>
+          </button>
+          <button class="xbtn" type="button" data-export="pdf">
+            <span class="xbtn__fill" aria-hidden="true"></span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 16h12" /></svg>
+            <span class="xbtn__lbl">Export PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .records__grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  .records__copy { display: grid; gap: 1.3rem; }
+  .records__split { display: grid; gap: 0.9rem; margin-top: 1rem; }
+  .rcard { display: flex; gap: 1rem; padding: 1.2rem 1.3rem; border-radius: var(--radius); background: #fbf9f4; border: 1px solid var(--paper-3); }
+  .rcard--meter { border-color: var(--water-400); background: #eef4f5; }
+  .rcard__icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--leaf-200); }
+  .rcard--meter .rcard__icon { background: var(--water-200); }
+  .rcard__icon svg { width: 22px; fill: none; stroke: var(--olive-800); stroke-width: 1.6; stroke-linecap: round; }
+  .rcard h3 { font-family: var(--font-sans); font-size: 1.02rem; font-weight: 650; letter-spacing: 0; margin-bottom: 0.25rem; }
+  .rcard p { font-size: 0.93rem; color: var(--ink-2); }
+
+  .rtable { border-radius: var(--radius-lg); background: #fff; box-shadow: var(--shadow-lg); overflow: hidden; }
+  .rtable__bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid #ebe7da; }
+  .rtable__bar strong { display: block; }
+  .rtable__bar .mono { font-size: 0.7rem; color: var(--ink-3); }
+  .rtable__scroll { overflow-x: auto; }
+  table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.86rem; }
+  th { padding: 0.7rem 1rem; text-align: left; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); background: #faf8f2; }
+  td { padding: 0.85rem 1rem; border-top: 1px solid #f0ece0; vertical-align: top; }
+  td.mono { font-size: 0.75rem; white-space: nowrap; color: var(--ink-2); }
+  tr.is-hl td { background: #eef5e8; }
+  tr.is-hl td:first-child { box-shadow: inset 3px 0 0 var(--st-ok); }
+  .src { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 6px; font-size: 0.75rem; white-space: nowrap; }
+  .src--sat { background: #eef3e6; color: var(--olive-800); }
+  .src--meter { background: var(--water-200); color: #234a54; font-weight: 600; }
+  .src--field { background: #f6e6c8; color: #6d4709; }
+  .rtable__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-top: 1px solid #ebe7da; background: #faf8f2; }
+  .rtable__foot .mono { font-size: 0.7rem; color: var(--ink-3); }
+  .rtable__btns { display: flex; gap: 0.5rem; }
+  .xbtn {
+    position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 0.45rem;
+    min-height: 40px; padding: 0.5rem 1rem; border: 1.5px solid var(--olive-800); border-radius: 999px;
+    background: #fff; font-size: 0.85rem; font-weight: 600;
+  }
+  .xbtn svg { position: relative; width: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .xbtn__lbl { position: relative; }
+  .xbtn__fill { position: absolute; inset: 0; background: var(--leaf-300); transform: scaleX(0); transform-origin: left; }
+  .xbtn:hover { background: #f5f2ea; }
+
+  @media (max-width: 960px) { .records__grid { grid-template-columns: 1fr; } }
+
+  @media print {
+    :global(body > *:not(main)), :global(main > *:not(#records)) { display: none !important; }
+    .records__copy, .rtable__foot { display: none !important; }
+    .rtable { box-shadow: none; }
+  }
+</style>
